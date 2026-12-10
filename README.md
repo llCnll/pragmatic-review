@@ -12,7 +12,7 @@
 
 ## 结构
 
-- [SKILL.md](SKILL.md)：定位、权威与范围、模式及证据底线。
+- [SKILL.md](SKILL.md)：定位、权威与边界、模式及证据底线。
 - [验证证据边界](references/validation-evidence.md)：高风险验证与环境能力边界（按需读取）。
 - [规范统计口径](references/standards-audit.md)：规范盘点的分类与计数口径（按需读取）。
 - `agents/openai.yaml`：界面元数据。
