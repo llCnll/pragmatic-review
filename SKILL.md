@@ -15,7 +15,7 @@ Evaluate the target changes or engineering question and return what is worth act
 
 ## Modes
 
-- **Code Review** (default): Default scope is working-tree changes (staged, unstaged, and relevant untracked code) unless another range or file set is specified (an empty resolved scope is a valid result). Report actionable findings ordered by real impact, each with location, evidence, impact, and a practical fix (distinguishing newly introduced issues from pre-existing ones).
+- **Code Review** (default): Default scope is working-tree changes (staged, unstaged, and relevant untracked code) unless another range or file set is specified (an empty resolved scope is a valid result). Report actionable findings ordered by real impact, each with location, evidence, impact, and a practical fix (distinguishing newly introduced issues from pre-existing ones). When relevant to the diff, watch for contract/compatibility drift, data/SQL and permission safety, state/concurrency/failure boundaries, and concrete maintenance or performance cost—purely as optional reminders, not a checklist or prescribed design.
 - **Standards Audit**: Uses the same default working-tree scope unless specified (an empty scope is valid). Inventory and classify issues without modifying code. Read [standards audit](references/standards-audit.md) for classification and counting definitions.
 - **Engineering Guidance**: Assess an approach, root-cause diagnosis, or verification plan against codebase reality and evidence (evaluates the target system or question even in a clean working tree).
 
