@@ -1,37 +1,26 @@
 ---
 name: pragmatic-review
-description: Review code changes against repository rules and confirmed contracts, audit development-standard compliance, or assess engineering decisions with evidence. 代码评审、开发规范审查、工程判断。
+description: "Assess code changes, compliance, or engineering choices with concrete evidence. 代码评审、规范统计、开发规范审查、工程判断。"
 ---
 
 # Pragmatic Review
 
-Assess the selected changes or engineering question and return what is worth acting on, with evidence. Repository rules and confirmed contracts define acceptance; general quality criteria and patterns are options whose applicability the evidence must support.
+Evaluate the target changes or engineering question and return what is worth acting on, backed by concrete evidence. Choose your own analysis approach; repository rules and confirmed contracts define acceptance.
 
-## Authority and boundaries
+## Authority & Boundaries
 
-- User instructions and repository rules take precedence. Before assessing, locate the repository's rule entry points (AGENTS.md, standards and spec indexes) and read the sections that apply. If they are unavailable, pause repository-compliance conclusions and state the resulting coverage limit; do not substitute general patterns for repository acceptance. Code and runtime results are current facts.
-- Every finding needs a concrete path, behavior, or cost. Do not report speculative style preferences or invent requirements absent from the repository or confirmed scope. When checking a fix, verify the reported cause and trigger evidence.
-- A category names the issue's nature; severity follows actual impact, likelihood, and available safeguards. Honor repository severity definitions when present. Report only findings worth acting on; a requested count is an output cap, not a quota.
-- Scope defaults to working-tree changes (staged, unstaged, and relevant untracked code) in review and audit modes alike. Honor an explicitly requested staged set, revision range, files, or code set; an empty resolved set is a valid result.
-- Produce findings by default; change files only on explicit request. Never reproduce credentials, secrets, personal data, or unpublished business data in findings or examples—cite location and characteristics instead.
-- Output in the user's language, defaulting to Chinese. State coverage, observed results, and unresolved checks honestly.
-- This skill owns general review, quality, and technical validation guidance. Project rules stay in the repository; API documentation belongs to `$api-doc-standard`. If a specialist skill is unavailable, follow repository rules and state what remains uncovered.
+- **Repository first**: Read applicable repository rules and confirmed contracts before judging compliance. If they are missing or incomplete, pause compliance conclusions and state the coverage gap rather than inventing defaults.
+- **External side effects**: Real data, production environments, remote writes, or irreversible actions require explicit authorization and a defined scope.
+- **Read-only & privacy**: Report findings by default; edit files only when asked. Never reproduce credentials, secrets, or sensitive business/personal data.
 
 ## Modes
 
-- **Code review** (default): actionable findings ranked by impact, then maintenance cost, each with location, evidence, impact, and a practical fix.
-- **Standards audit**: coverage, classification, and counts at the requested granularity; stays an inventory, adding fixes only when asked.
-- **Engineering guidance**: assess an approach, diagnosis, or validation plan without changing files.
+- **Code Review** (default): Default scope is working-tree changes (staged, unstaged, and relevant untracked code) unless another range or file set is specified (an empty resolved scope is a valid result). Report actionable findings ordered by real impact, each with location, evidence, impact, and a practical fix (distinguishing newly introduced issues from pre-existing ones).
+- **Standards Audit**: Uses the same default working-tree scope unless specified (an empty scope is valid). Inventory and classify issues without modifying code. Read [standards audit](references/standards-audit.md) for classification and counting definitions.
+- **Engineering Guidance**: Assess an approach, root-cause diagnosis, or verification plan against codebase reality and evidence (evaluates the target system or question even in a clean working tree).
 
-## Routes
+## Evidence & Guardrails
 
-Read only what the mode and task need. Relative links resolve within this skill.
-
-| Need | Read |
-| --- | --- |
-| Code review: scope, severity, output, lenses, evidence filter | [review method](references/review-method.md) |
-| Standards audit or organize supplied review results | [standards audit](references/standards-audit.md) |
-| Engineering judgment, diagnosis, implementation quality | [engineering baseline](references/engineering-guidelines.md) |
-| Risk levels, minimum evidence, environment boundaries | [validation evidence](references/validation-evidence.md) |
-| Database migration, batch repair, or script safety | [database change](references/patterns/database-change-patterns.md), [validation evidence](references/validation-evidence.md) |
-| A design choice the repository does not already govern | [pattern index](references/patterns/index.md) |
+- **No speculation or padding**: Every finding requires concrete code, behavior, or maintenance-cost evidence. Do not report subjective style preferences or pad output to meet a count.
+- **Verification honesty**: Scope runtime-verification claims to the environments and scenarios actually run, distinguishing passed, failed, skipped, unexecuted, and environment-mismatched, and state coverage limits or unverified claims clearly. For high-risk changes, verification sufficiency checks, or test-environment boundaries (e.g., mocks vs. real target dependencies), read [validation evidence](references/validation-evidence.md).
+- **Output language**: Respond in the user's language (default Chinese), summarizing actual coverage and any remaining gaps.

@@ -1,7 +1,7 @@
 interface:
   display_name: "Pragmatic Review"
   short_description: "Evidence-based code review, standards audits, and engineering guidance"
-  default_prompt: "使用 $pragmatic-review 按仓库规范审查指定改动；需要规范统计时按类别给出依据和举例，工程判断时评估方案或验证方法。"
+  default_prompt: "使用 $pragmatic-review 按仓库规范与实际证据审查指定改动；规范统计按口径给出分类与依据，工程判断直接评估方案或验证边界。"
 
 policy:
   allow_implicit_invocation: true
